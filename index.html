@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoLife OS — Вся жизнь с автомобилем</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0066FF;
+            --secondary: #00D4AA;
+            --dark: #0A0A0F;
+            --light: #F8F9FA;
+            --gradient: linear-gradient(135deg, #0066FF 0%, #00D4AA 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        .btn {
+            background: var(--gradient);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.3);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem;
+            background: radial-gradient(ellipse at top, rgba(0,102,255,0.15) 0%, transparent 50%);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            opacity: 0.6;
+            font-size: 0.875rem;
+        }
+
+        /* Ecosystem Timeline */
+        .ecosystem {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            opacity: 0.7;
+            margin-bottom: 4rem;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stage {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .stage:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0,102,255,0.3);
+        }
+
+        .stage:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stage-age {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .stage-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .stage-features {
+            list-style: none;
+        }
+
+        .stage-features li {
+            padding: 0.5rem 0;
+            opacity: 0.8;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stage-features li::before {
+            content: '→';
+            color: var(--secondary);
+        }
+
+        /* Calculator */
+        .calculator {
+            background: rgba(0,102,255,0.05);
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+        }
+
+        .calc-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.03);
+            border-radius: 30px;
+            padding: 3rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .calc-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .calc-slider {
+            margin-bottom: 2rem;
+        }
+
+        .calc-slider label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .calc-slider input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255,255,255,0.1);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .calc-slider input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gradient);
+            cursor: pointer;
+        }
+
+        .calc-result {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .result-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 15px;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .result-label {
+            font-size: 0.8rem;
+            opacity: 0.6;
+            margin-top: 0.5rem;
+        }
+
+        /* App Preview */
+        .app-preview {
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .phone-mockup {
+            width: 300px;
+            height: 600px;
+            background: #1a1a2e;
+            border-radius: 40px;
+            margin: 3rem auto;
+            padding: 1rem;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: var(--dark);
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .app-header {
+            padding: 1.5rem;
+            background: var(--gradient);
+        }
+
+        .app-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .app-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .app-balance {
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .app-balance-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .app-balance-label {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+
+        .app-services {
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            background: rgba(0,102,255,0.1);
+            transform: scale(1.05);
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-name {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .app-car {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(to top, rgba(0,102,255,0.1), transparent);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .car-visual {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .car-status {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .car-action {
+            margin-top: 1rem;
+            padding: 0.75rem 2rem;
+            background: white;
+            color: var(--dark);
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.6;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--secondary);
+        }
+
+        .live-indicator::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--secondary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-stats {
+                gap: 1.5rem;
+            }
+            
+            .calc-result {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">AutoLife OS</div>
+            <ul class="nav-links">
+                <li><a href="#ecosystem">Экосистема</a></li>
+                <li><a href="#calculator">Калькулятор</a></li>
+                <li><a href="#app">Приложение</a></li>
+                <li><a href="#partners">Партнёрам</a></li>
+            </ul>
+            <a href="#start" class="btn">Начать</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="live-indicator">Работает в Калининграде</div>
+            <h1>Одна подписка — <span>вся жизнь с автомобилем</span></h1>
+            <p>От автошколы в 16 до личного водителя в 65. Мы сопровождаем каждый этап вашей мобильности.</p>
+            <a href="#calculator" class="btn">Рассчитать свою мобильность</a>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value">800+</div>
+                    <div class="stat-label">Выпускников в год</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">15%</div>
+                    <div class="stat-label">Конверсия в каршеринг</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">85%</div>
+                    <div class="stat-label">Лояльность на 3 года</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecosystem -->
+    <section class="ecosystem" id="ecosystem">
+        <h2 class="section-title">Экосистема мобильности</h2>
+        <p class="section-subtitle">От первых шагов до зрелости — всё в одном приложении</p>
+        
+        <div class="timeline">
+            <div class="stage">
+                <div class="stage-age">16-18 лет</div>
+                <h3 class="stage-title">🎓 Автошкола</h3>
+                <ul class="stage-features">
+                    <li>VR-тренажёры</li>
+                    <li>Микрообучение</li>
+                    <li>Клуб выпускников</li>
+                    <li>Стартовый пакет мобильности</li>
+                </ul>
+            </div>
+            
+            <div class="stage">
+                <div class="stage-age">18-25 лет</div>
+                <h3 class="stage-title">🚗 Каршеринг</h3>
+                <ul class="stage-features">
+                    <li>Тариф для молодёжи</li>
+                    <li>Поездки между городами</li>
+                    <li>AI-планировщик</li>
+                    <li>Карма водителя</li>
+                </ul>
+            </div>
+            
+            <div class="stage">
+                <div class="stage-age">25-45 лет</div>
+                <h3 class="stage-title">🏠 Подписка</h3>
+                <ul class="stage-features">
+                    <li>Меняем авто по мере роста семьи</li>
+                    <li>Всё включено: ТО, страховка, шины</li>
+                    <li>Предиктивный сервис</li>
+                    <li>Семейный fleet</li>
+                </ul>
+            </div>
+            
+            <div class="stage">
+                <div class="stage-age">45-60 лет</div>
+                <h3 class="stage-title">💼 Премиум</h3>
+                <ul class="stage-features">
+                    <li>Эксклюзивные модели</li>
+                    <li>Персональный консьерж</li>
+                    <li>Инвестиции в автомобили</li>
+                    <li>Клуб владельцев</li>
+                </ul>
+            </div>
+            
+            <div class="stage">
+                <div class="stage-age">60+ лет</div>
+                <h3 class="stage-title">♿ Комфорт</h3>
+                <ul class="stage-features">
+                    <li>Адаптированное управление</li>
+                    <li>Личный водитель по подписке</li>
+                    <li>Сопровождение родственников</li>
+                    <li>Передача опыта менторством</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator -->
+    <section class="calculator" id="calculator">
+        <div class="calc-container">
+            <h2 class="calc-title">Калькулятор мобильности</h2>
+            
+            <div class="calc-slider">
+                <label>
+                    <span>Возраст начала</span>
+                    <span id="ageValue">18 лет</span>
+                </label>
+                <input type="range" id="ageStart" min="16" max="60" value="18" oninput="updateCalc()">
+            </div>
+            
+            <div class="calc-slider">
+                <label>
+                    <span>Пробег в год</span>
+                    <span id="mileageValue">15 000 км</span>
+                </label>
+                <input type="range" id="mileage" min="5000" max="50000" step="1000" value="15000" oninput="updateCalc()">
+            </div>
+            
+            <div class="calc-slider">
+                <label>
+                    <span>Класс автомобиля</span>
+                    <span id="classValue">Комфорт</span>
+                </label>
+                <input type="range" id="carClass" min="1" max="3" value="2" oninput="updateCalc()">
+            </div>
+            
+            <div class="calc-result">
+                <div class="result-card">
+                    <div class="result-value" id="totalCost">0 ₽</div>
+                    <div class="result-label">Стоимость владения (5 лет)</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-value" id="subscriptionCost">0 ₽</div>
+                    <div class="result-label">С подпиской AutoLife</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-value" id="savings">0%</div>
+                    <div class="result-label">Экономия</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="#start" class="btn">Получить персональный план</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Preview -->
+    <section class="app-preview" id="app">
+        <h2 class="section-title">Ваш автомобильный паспорт</h2>
+        <p class="section-subtitle">Всё в одном приложении</p>
+        
+        <div class="phone-mockup">
+            <div class="phone-screen">
+                <div class="app-header">
+                    <div class="app-user">
+                        <div class="app-avatar">👤</div>
+                        <div>
+                            <div style="font-weight: 600;">Алексей</div>
+                            <div style="font-size: 0.8rem; opacity: 0.8;">Gold статус</div>
+                        </div>
+                        <div class="app-balance">
+                            <div class="app-balance-value">2 450 ₽</div>
+                            <div class="app-balance-label">кешбэк</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="app-services">
+                    <div class="service-card">
+                        <div class="service-icon">🎓</div>
+                        <div class="service-name">Автошкола</div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🚗</div>
+                        <div class="service-name">Каршеринг</div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🔧</div>
+                        <div class="service-name">Сервис</div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🛡️</div>
+                        <div class="service-name">Страховка</div>
+                    </div>
+                </div>
+                
+                <div class="app-car">
+                    <div class="car-visual">🚙</div>
+                    <div class="car-status">Kia Sportage ждёт вас</div>
+                    <div class="car-status" style="font-size: 0.8rem; opacity: 0.6;">3 мин пешком • 85% бензина</div>
+                    <div class="car-action">Открыть</div>
+                </div>
+            </div>
+        </div>
+        
+        <p style="opacity: 0.6; max-width: 400px; margin: 0 auto;">
+            iOS и Android. Интеграция с Apple CarPlay и Android Auto.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2024 AutoLife Group. Калининград — Северо-Запад — Россия.</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">
+            Работающий бизнес с 2020 года • 800+ клиентов • Топ-3 региона
+        </p>
+    </footer>
+
+    <script>
+        function updateCalc() {
+            const age = parseInt(document.getElementById('ageStart').value);
+            const mileage = parseInt(document.getElementById('mileage').value);
+            const carClass = parseInt(document.getElementById('carClass').value);
+            
+            const classNames = ['Эконом', 'Комфорт', 'Премиум'];
+            const classMultipliers = [1, 1.5, 2.5];
+            
+            document.getElementById('ageValue').textContent = age + ' лет';
+            document.getElementById('mileageValue').textContent = mileage.toLocaleString() + ' км';
+            document.getElementById('classValue').textContent = classNames[carClass - 1];
+            
+            // Расчёт стоимости владения (упрощённый)
+            const baseCost = mileage * 50; // руб/км
+            const ownershipCost = baseCost * classMultipliers[carClass - 1] * 5; // 5 лет
+            const subscriptionCost = ownershipCost * 0.75; // 25% скидка на подписку
+            const savings = Math.round((1 - subscriptionCost/ownershipCost) * 100);
+            
+            document.getElementById('totalCost').textContent = Math.round(ownershipCost).toLocaleString() + ' ₽';
+            document.getElementById('subscriptionCost').textContent = Math.round(subscriptionCost).toLocaleString() + ' ₽';
+            document.getElementById('savings').textContent = savings + '%';
+        }
+        
+        // Инициализация
+        updateCalc();
+        
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
